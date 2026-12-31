@@ -65,12 +65,20 @@
   /* ------------------------------------------------------ Featured projects */
   function featuredProjects() {
     const projects = CONTENT.projects || [];
+    const linksConfig = CONFIG.projectLinks || {};
     return projects.map(function (project) {
       const stack = project.stack || [];
       const visible = stack.slice(0, 6);
       const extra = stack.length - visible.length;
       const tags = visible.map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('');
       const more = extra > 0 ? '<li class="tag-list__more">+' + extra + ' more</li>' : '';
+      const links = linksConfig[project.id] || {};
+      const repoLink = UI.isHttpUrl(links.repo)
+        ? '<a class="feature-card__repo" href="' + esc(links.repo.trim()) + '" target="_blank" rel="noopener noreferrer" ' +
+            'aria-label="Open ' + esc(project.name) + ' repository on GitHub (opens in a new tab)">' +
+            icon('github', 'icon icon--sm') + '<span>Repository</span>' + icon('external-link', 'icon icon--xs') +
+          '</a>'
+        : '';
 
       return (
         '<article class="feature-card" style="' + vars(project.accent, project.rgb) + '">' +
@@ -81,11 +89,14 @@
           '<h3>' + esc(project.name) + '</h3>' +
           '<p class="feature-card__desc">' + esc(project.tagline) + '</p>' +
           '<ul class="tag-list tag-list--compact feature-card__tags">' + tags + more + '</ul>' +
-          '<button class="feature-card__link" type="button" data-open-branch="projects" data-project="' + esc(project.id) + '" ' +
-            'aria-label="Open ' + esc(project.name) + ' details in the Personal Projects branch">' +
-            '<span>Explore project</span>' +
-            icon('arrow-up-right', 'icon icon--sm') +
-          '</button>' +
+          '<div class="feature-card__actions">' +
+            '<button class="feature-card__link" type="button" data-open-branch="projects" data-project="' + esc(project.id) + '" ' +
+              'aria-label="Open ' + esc(project.name) + ' details in the Personal Projects branch">' +
+              '<span>Explore project</span>' +
+              icon('arrow-up-right', 'icon icon--sm') +
+            '</button>' +
+            repoLink +
+          '</div>' +
         '</article>'
       );
     }).join('');
