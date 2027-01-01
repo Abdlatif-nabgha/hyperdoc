@@ -12,7 +12,7 @@
   const icon = UI.icon;
 
   function vars(accent, rgb) {
-    return '--accent:' + esc(accent || '#5b9cff') + ';--rgb:' + esc(rgb || '91,156,255');
+    return '--accent:' + esc(accent || '#ff6b3d') + ';--rgb:' + esc(rgb || '255,107,61');
   }
 
   /* ------------------------------------------------------ Central profile */

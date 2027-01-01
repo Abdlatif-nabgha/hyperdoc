@@ -19,7 +19,7 @@
   }
 
   function vars(accent, rgb) {
-    return '--accent:' + esc(accent || '#5b9cff') + ';--rgb:' + esc(rgb || '91,156,255');
+    return '--accent:' + esc(accent || '#ff6b3d') + ';--rgb:' + esc(rgb || '255,107,61');
   }
 
   /* -------------------------------------------------------------- About Me */
@@ -315,7 +315,7 @@
 
     return (
       '<div class="branch-content branch-content--target">' +
-        '<section class="job-hero" style="' + vars('#2dd4bf', '45,212,191') + '">' +
+        '<section class="job-hero" style="' + vars('#47d7c4', '71,215,196') + '">' +
           '<div class="job-hero__top">' +
             '<span class="job-hero__company">' + icon('building', 'icon icon--sm') + esc(job.company) +
               (job.parent ? '<span class="job-hero__parent">· ' + esc(job.parent) + '</span>' : '') +

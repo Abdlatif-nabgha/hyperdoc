@@ -63,8 +63,8 @@ window.HYPERDOC_CONFIG = {
       title: 'Video Resume',
       duration: '≤ 1 minute',
       icon: 'user',
-      accent: '#5b9cff',
-      rgb: '91,156,255',
+      accent: '#ff6b3d',
+      rgb: '255,107,61',
       description: 'A one-minute introduction: who I am, what I build with Java and Spring AI, and the PFE 2027 internship I am seeking.',
       youtubeUrl: '',   // <-- paste the Video Resume link here
       embedUrl: '',
@@ -82,8 +82,8 @@ I would be glad to bring this mindset and these skills to Sofrecom Maroc. Thank 
       title: 'Project Pitch',
       duration: '≤ 3 minutes',
       icon: 'rocket',
-      accent: '#fb7185',
-      rgb: '251,113,133',
+      accent: '#47d7c4',
+      rgb: '71,215,196',
       description: 'A three-minute pitch of my Distributed Digital Banking Platform & AI Assistant — my main project for the IA-28 subject.',
       youtubeUrl: '',   // <-- paste the Project Pitch link here
       embedUrl: '',
@@ -111,8 +111,8 @@ This project reflects how I approach software: reliable services, clear boundari
       title: 'Hyperdoc Presentation',
       duration: '≤ 1 minute',
       icon: 'video',
-      accent: '#818cf8',
-      rgb: '129,140,248',
+      accent: '#b39bff',
+      rgb: '179,155,255',
       description: 'A one-minute walkthrough of this Hyperdoc and the sections it contains. This video is also embedded on the home page.',
       youtubeUrl: '',   // <-- paste the Hyperdoc Presentation link here
       embedUrl: '',

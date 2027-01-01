@@ -15,16 +15,16 @@
   const NODE = { width: 276, height: 66, leftOffsets: [40, 18, 6, 18, 40], tops: [35, 171, 307, 443, 579] };
 
   const BRANCHES = [
-    { key: 'about', label: 'About Me', icon: 'user', accent: '#5b9cff', rgb: '91,156,255', eyebrow: 'Profile', column: 'left', row: 0 },
-    { key: 'education', label: 'Education', icon: 'graduation-cap', accent: '#a78bfa', rgb: '167,139,250', eyebrow: 'Academic path', column: 'left', row: 1 },
-    { key: 'skills', label: 'Technical Skills', icon: 'code', accent: '#38bdf8', rgb: '56,189,248', eyebrow: 'Toolbox', column: 'left', row: 2 },
-    { key: 'experience', label: 'Professional Experience', icon: 'briefcase', accent: '#f59e0b', rgb: '245,158,11', eyebrow: 'Internships', column: 'left', row: 3 },
-    { key: 'projects', label: 'Personal Projects', icon: 'rocket', accent: '#fb7185', rgb: '251,113,133', eyebrow: 'Selected work', column: 'left', row: 4 },
-    { key: 'languages', label: 'Languages', icon: 'languages', accent: '#34d399', rgb: '52,211,153', eyebrow: 'Communication', column: 'right', row: 0 },
-    { key: 'career', label: 'Career Goals', icon: 'target', accent: '#e879f9', rgb: '232,121,249', eyebrow: 'Direction', column: 'right', row: 1 },
-    { key: 'target', label: 'Target Job', icon: 'building', accent: '#2dd4bf', rgb: '45,212,191', eyebrow: 'Application target', column: 'right', row: 2 },
-    { key: 'cover', label: 'Cover Letter', icon: 'file-text', accent: '#fb923c', rgb: '251,146,60', eyebrow: 'Application', column: 'right', row: 3 },
-    { key: 'videos', label: 'Videos', icon: 'video', accent: '#818cf8', rgb: '129,140,248', eyebrow: 'Media', column: 'right', row: 4 }
+    { key: 'about', label: 'About Me', icon: 'user', accent: '#ff6b3d', rgb: '255,107,61', eyebrow: 'Profile', column: 'left', row: 0 },
+    { key: 'education', label: 'Education', icon: 'graduation-cap', accent: '#6aa9ff', rgb: '106,169,255', eyebrow: 'Academic path', column: 'left', row: 1 },
+    { key: 'skills', label: 'Technical Skills', icon: 'code', accent: '#5cc9ea', rgb: '92,201,234', eyebrow: 'Toolbox', column: 'left', row: 2 },
+    { key: 'experience', label: 'Professional Experience', icon: 'briefcase', accent: '#f5b84b', rgb: '245,184,75', eyebrow: 'Internships', column: 'left', row: 3 },
+    { key: 'projects', label: 'Personal Projects', icon: 'rocket', accent: '#ff7e6b', rgb: '255,126,107', eyebrow: 'Selected work', column: 'left', row: 4 },
+    { key: 'languages', label: 'Languages', icon: 'languages', accent: '#6fe3b8', rgb: '111,227,184', eyebrow: 'Communication', column: 'right', row: 0 },
+    { key: 'career', label: 'Career Goals', icon: 'target', accent: '#b39bff', rgb: '179,155,255', eyebrow: 'Direction', column: 'right', row: 1 },
+    { key: 'target', label: 'Target Job', icon: 'building', accent: '#47d7c4', rgb: '71,215,196', eyebrow: 'Application target', column: 'right', row: 2 },
+    { key: 'cover', label: 'Cover Letter', icon: 'file-text', accent: '#ef8bcf', rgb: '239,139,207', eyebrow: 'Application', column: 'right', row: 3 },
+    { key: 'videos', label: 'Videos', icon: 'video', accent: '#8d9cff', rgb: '141,156,255', eyebrow: 'Media', column: 'right', row: 4 }
   ];
 
   BRANCHES.forEach(function (branch) {
@@ -90,8 +90,17 @@
       base.setAttribute('d', d);
       base.setAttribute('pathLength', '1');
 
+      /* Connector port where the line meets the branch module */
+      const pos = branch.position;
+      const port = document.createElementNS(ns, 'circle');
+      port.setAttribute('class', 'branch-line__port');
+      port.setAttribute('cx', branch.column === 'left' ? pos.x + NODE.width - 2 : pos.x + 2);
+      port.setAttribute('cy', pos.y + NODE.height / 2);
+      port.setAttribute('r', '3');
+
       group.appendChild(glow);
       group.appendChild(base);
+      group.appendChild(port);
       els.linesSvg.appendChild(group);
     });
   }
@@ -122,6 +131,7 @@
       node.type = 'button';
       node.className = 'branch-node';
       node.dataset.branch = branch.key;
+      node.dataset.column = branch.column;
       node.style.left = branch.position.x + 'px';
       node.style.top = branch.position.y + 'px';
       node.style.setProperty('--accent', branch.accent);

@@ -16,7 +16,7 @@ The homepage is a radial mind map of 10 branches around a central profile card. 
 | Branch panel HTML renderers | `js/views-branches.js` |
 | Homepage section HTML renderers | `js/views-home.js` |
 | Mind map rendering, panel state, keyboard support, copy buttons | `js/app.js` |
-| Photo, CV PDF, favicon, self-hosted font | `public/assets/` |
+| Photo, CV PDF, favicon, self-hosted fonts | `public/assets/` |
 | GitHub Pages workflow | `.github/workflows/pages.yml` |
 
 No build step, no backend, no database, no authentication and no external JavaScript or font requests. The only third-party request happens after you add a YouTube/Vimeo link, when the video iframe loads.
@@ -156,7 +156,7 @@ In `js/content.js`: About Me, Education, Technical Skills, Professional Experien
 
 ## Assets and credits
 
-- Font: **Plus Jakarta Sans** (SIL Open Font License), self-hosted as a latin variable WOFF2 in `public/assets/fonts/`.
+- Fonts: **Bricolage Grotesque** (display), **Instrument Sans** (body) and **JetBrains Mono** (technical labels) — all SIL Open Font License, self-hosted as latin variable WOFF2 files in `public/assets/fonts/`.
 - Icons: inline Lucide-style SVG paths (ISC licence shapes), no runtime icon library.
 - Everything else is original HTML, CSS and JavaScript written for this Hyperdoc.
 
